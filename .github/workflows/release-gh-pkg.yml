@@ -12,8 +12,9 @@ on:
         type: boolean
         default: false
       github-package-scope:
-        required: true
+        required: false
         type: string
+        default: '@heyq02'
 
 jobs:
   release-gh-pkg:
