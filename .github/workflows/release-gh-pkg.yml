@@ -40,6 +40,9 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: ${{ inputs.github-package-scope }}
 
+      - name: Setup Pnpm
+        run: vp install pnpm@12 -g
+
       - name: Install
         run: vp install --frozen-lockfile
 
@@ -52,4 +55,4 @@ jobs:
 
       - name: Publish to GitHub Packages
         if: ${{ inputs.github-package-publish }}
-        run: vp pm publish --no-git-checks --- --registry=https://npm.pkg.github.com
+        run: pnpm publish --no-git-checks --registry=https://npm.pkg.github.com
